@@ -1,37 +1,34 @@
 Welcome to the ytdash wiki!
+More examples and tips from a Debian Stable experience:
 
-Examples:
+- To create a launcher to automatically search per channel to avoid video ID rotation of some long live videos add to command:
 
-To play a single video with id lrX6ktLg8WQ, these are all equivalent:
-- ytdash "https://www.youtube.com/watch?v=lrX6ktLg8WQ" or
-- ytdash "//youtube.com/watch?v=lrX6ktLg8WQ" or
-- ytdash "https://youtu.be/lrX6ktLg8WQ" or
-- ytdash "lrX6ktLg8WQ"
+`ytdash -s https://www.youtube.com/channel/UCSyg9cb3Iq-NtlbxqNB9wGw -a -k`
 
-To search for live videos that match the term "live+news" and return a max of 5 results to choose from:
+That will first kill any other instances currently running of ytdash (-k), search (-s) in the given channel id (UCSyg9cb3Iq-NtlbxqNB9wGw) for live streams (default) and play all video items found (a channel can have many live videos simultaneously, i.e Explore Oceans' channel) and start playing automatically (-a) all items (default is a max of 5 results) from the first item found. 
 
-- ytdash -s live+news
+Because the search results are cached and have a 24h lifetime, each time you click again in the same day it will start faster, because it is cached and  after a day passed it will re-search again so to avoid a maybe changing video id, so you can fully automatize the process of watching a live stream and changing between channels almost like a TV (just clicking on each channel launcher in the desktop or a bar/dock).
 
-To search for live videos in a particular channel URL and return a max of 10 results to choose from, these are all equivalent:
+- Directly search and autostart ytdash from console without Desktop environment with startx:
 
-- ytdash "https://www.youtube.com/channel/UCqUowrZdd95X_L7prqCd22Q" -s -maxresults 10
-- ytdash "//youtube.com/channel/UCqUowrZdd95X_L7prqCd22Q" -s -maxresults 10
-- ytdash "https://www.youtube.com/user/skynews" -s -maxresults 10
+`alias sy='startx /home/jmf/.local/bin/ytdash -s  -fs -a -mh 720 '`
 
-Extreme example:
+So now I can start ytdash without any graphical interface more than a console and Xorg at system startup just type i.e; "sy news", and ytdash will search (-s) for "news" string in youtube using its API and start playing automatically (-a) all items (default is a max of 5 results) from the first item found in fullscreen (-fs) mode and with max resolution of 720p (-mh 720).
 
-To play first 5 live videos if found in a particular channel one by one with a max height of 720, max FPS of 30, using a max bandwidth of 400 kB/s, with a time offset of 30 minutes ago and with bandwidth adaptative mode disabled:
+- Enable vaapi on mpv:
 
-- ytdash "https://www.youtube.com/channel/UCSyg9cb3Iq-NtlbxqNB9wGw" -s -f -maxresults 5 -offset 30m -maxfps 30 -maxheight 720 -maxband 400
+In order to enable vaapi in mpv 0.29 user wide I had to add these configuration to ~/.config/mpv/mpv.conf:
 
-That will ignore all qualities of the video/s above the first lowest limit reached and play the maximum quality left in fixed mode (the selected quality will be not switched to a lower one even if delays or bandwidth drops are detected.)
+`hwdec=auto`
 
-Non-live videos:
+`vo=vaapi`
 
-It is possible to play some non-live non-restricted public videos but that is not a priority for this project and there are many others, more complete and mature tools to do it, however, the connection errors handling and reconnecting (infinite retry)  development needed for the live streams can be an advantage for long videos, these may be better handled than playing them  with a player that uses ffmpeg, with it is more difficult to pass/have complex http options/errors, like long reconnect tries, because the C Curl library used here has more polished and mature code to deal specifically with http/s, and ffmpeg is used just as a muxer/demuxer.
+- To enable old play bar on mpv add to ~/.config/mpv/mpv.conf:
 
-Recommended and default player is mpv >=0.28 but any player that can play from pipe should work, configured correctly.
+`script-opts='osc-layout=box,osc-seekbarstyle=bar,osc-deadzonesize=0,osc-minmousemove=3'`
 
-MPV player tips: Shift + I keys to see video and audio live details, "q" to close the player, "m" to mute, "/" and "*" for volume control.
 
-Recommended ffmpeg >=4.0 ( or better the tiny specific ffmpeg x86_64 build from this repo.)
+
+
+
+
