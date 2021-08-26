@@ -17,11 +17,11 @@ So now I can start ytdash without any graphical interface more than a console an
 
 - Enable vaapi on mpv:
 
-In order to enable vaapi in mpv 0.29 user wide I had to add these configuration to ~/.config/mpv/mpv.conf:
+In order to enable hardware video decoding through vaapi with mpv 0.29 user-wide I had to add these lines to ~/.config/mpv/mpv.conf:
 
 `hwdec=auto`
 
-`vo=vaapi`
+`vo=vaapi` (may have osd text resolution issues, but fixed and flag not needed with mpv 0.32)
 
 - To enable old play bar on mpv add to ~/.config/mpv/mpv.conf:
 
